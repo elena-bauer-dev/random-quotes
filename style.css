@@ -54,3 +54,10 @@ button {
 .author {
   font-style: italic;
 }
+.star-icon {
+  font-size: 30px;
+  color: rgb(253, 203, 37);
+  vertical-align: middle;
+  cursor: pointer;
+  padding-left: 10px;
+}
