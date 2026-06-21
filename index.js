@@ -1,4 +1,5 @@
 import quotes from './src/quotes.js';
+import { generateRandomInt } from './src/utils.js';
 import {
   hideFavoriteCard,
   showFavoriteCard,
@@ -12,20 +13,17 @@ const toggleFavoriteBtn = document.getElementById('toggle-favorite-btn');
 const favoritesContainer = document.getElementById('favorites-container');
 
 let currentQuoteIndex;
-// console.log(currentQuoteIndex);
 
 function generateRandomQuote() {
-  currentQuoteIndex = Math.floor(Math.random() * quotes.length);
+  const randomIndex = generateRandomInt(quotes.length);
+  const { quote, author } = quotes[randomIndex];
 
-  const randomQuote = quotes[currentQuoteIndex];
-
-  console.log(currentQuoteIndex);
-
-  const { quote, author } = randomQuote;
+  currentQuoteIndex = randomIndex;
 
   quoteElement.textContent = quote;
   authorElement.textContent = author;
-  toggleFavoriteIcon(randomQuote.isFavorite, toggleFavoriteBtn);
+
+  toggleFavoriteIcon(quotes[randomIndex].isFavorite, toggleFavoriteBtn);
 
   toggleFavoriteBtn.style.display = 'inline-block';
 }
