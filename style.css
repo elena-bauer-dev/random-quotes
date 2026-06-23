@@ -33,10 +33,6 @@ button {
   background-color: #0056b3;
 }
 
-#toggle-favorite-btn {
-  display: none;
-}
-
 .favorites-container {
   display: flex;
   flex-wrap: wrap;
