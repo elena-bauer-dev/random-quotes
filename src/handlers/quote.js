@@ -3,7 +3,7 @@ import { handleFavorite } from './favorites.js';
 
 function handleQuote(quotes, setCurrentQuote) {
   const randomQuote = choseRandomQuote(quotes);
-  setCurrentQuote(randomQuote)
+  setCurrentQuote(randomQuote);
   displayQuote(randomQuote);
 }
 
@@ -16,9 +16,8 @@ function displayQuote(quote) {
   handleFavorite(isFavorite);
 }
 
-function choseRandomQuote() {
+function choseRandomQuote(quotes) {
   const randomIndex = generateRandomInt(quotes.length);
-
 
   return quotes[randomIndex];
 }
