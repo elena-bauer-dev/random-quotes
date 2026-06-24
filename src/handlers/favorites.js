@@ -1,25 +1,20 @@
-import { currentQuote, currentQuote as quote } from '../../index.js';
+import { favoriteBtn } from '../../index.js';
 
-const favoritesContainer = document.getElementById('favorites-container');
-const favoriteBtn = document.getElementById('favorite-btn');
-favoriteBtn.addEventListener('click', () => toggleFavorite(currentQuote));
 
-hideBtn(favoriteBtn);
-
-function toggleFavorite(quote) {
+function toggleFavorite(quote, btn, container) {
   quote.isFavorite = !quote.isFavorite;
   const { text, author, isFavorite } = quote;
-  toggleFavoriteBtnIcon(isFavorite, favoriteBtn);
+  toggleFavoriteBtnIcon(isFavorite, btn);
 
   if (isFavorite) {
-    showFavoriteCard(text, author, favoritesContainer);
+    showFavoriteCard(text, author, container);
   } else {
-    hideFavoriteCard(currentQuote.text);
+    hideFavoriteCard(text);
   }
 }
 
 function handleFavorite(isFavorite) {
-  showBtn(favoriteBtn);
+  showFavoriteBtn(favoriteBtn);
   toggleFavoriteBtnIcon(isFavorite, favoriteBtn);
 }
 
@@ -28,11 +23,11 @@ function toggleFavoriteBtnIcon(isFavorite, el) {
   el.classList.toggle('fa-regular', !isFavorite);
 }
 
-function showBtn(btn) {
+function showFavoriteBtn(btn) {
   btn.style.display = 'inline-block';
 }
 
-function hideBtn(btn) {
+function hideFavoriteBtn(btn) {
   btn.style.display = 'none';
 }
 function showFavoriteCard(text, author, container) {
@@ -57,4 +52,4 @@ function hideFavoriteCard(text) {
   });
 }
 
-export { handleFavorite };
+export { handleFavorite, toggleFavorite, hideFavoriteBtn };
