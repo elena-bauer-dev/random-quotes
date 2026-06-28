@@ -16,6 +16,7 @@ favoriteBtn.addEventListener('click', () =>
   toggleFavorite(currentQuote, favoriteBtn, favoritesContainer),
 );
 
+
 const generateBtn = document.getElementById('generate-btn');
 generateBtn.addEventListener('click', () =>
   handleQuote(quotes, setCurrentQuote),
