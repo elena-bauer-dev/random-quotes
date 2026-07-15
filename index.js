@@ -1,23 +1,80 @@
 import quotes from './src/data/quotes.js';
-import { toggleFavorite, hideFavoriteBtn } from './src/handlers/favorites.js';
-import { handleQuote } from './src/handlers/quote.js';
+import {
+  toggleFavorite,
+  hideFavoriteBtn,
+  showFavoriteCard,
+} from './src/handlers/favorites.js';
+import {
+  handleQuote,
+  displayQuote,
+  findQuoteById,
+} from './src/handlers/quote.js';
+import {
+  localStorageSetItem,
+  localStorageGetItem,
+} from './src/utils/localStorage.js';
 
+const CURRENT_QOUTE_KEY = 'currentQuote';
+const FAVORITE_QOUTES_KEY = 'favoriteQuotes';
 let currentQuote = null;
+const favoriteQuotes = [];
 
-function setCurrentQuote(quote) {
+function setCurrentQuote(quote, shouldToggleIsFavorite = false) {
+  if (shouldToggleIsFavorite) {
+    quote.isFavorite = !quote.isFavorite;
+    // Change local storage favoriteQuotes
+    if (quote.isFavorite) {
+      favoriteQuotes.push({ ...quote });
+    } else {
+      const index = quotes.findIndex(
+        (favoriteQuote) => favoriteQuote.id === quote.id,
+      );
+      if (index !== -1) {
+        favoriteQuotes.splice(index, 1);
+      }
+    }
+    localStorageSetItem(FAVORITE_QOUTES_KEY, favoriteQuotes);
+  }
   currentQuote = quote;
+  localStorageSetItem(CURRENT_QOUTE_KEY, currentQuote);
 }
 
 const favoritesContainer = document.getElementById('favorites-container');
 const quoteFavoriteBtn = document.getElementById('quote-favorite-btn');
 hideFavoriteBtn();
-quoteFavoriteBtn.addEventListener('click', () => {
-  toggleFavorite(currentQuote, favoritesContainer);
-});
+quoteFavoriteBtn.addEventListener('click', () =>
+  toggleFavorite(
+    currentQuote,
+    setCurrentQuote,
+    quoteFavoriteBtn,
+    favoritesContainer,
+  ),
+);
 
 const generateBtn = document.getElementById('generate-btn');
 generateBtn.addEventListener('click', () =>
-  handleQuote(quotes, setCurrentQuote),
+  handleQuote(quotes, favoriteQuotes, setCurrentQuote),
 );
+
+function init() {
+  const currentQuoteFromStorage = localStorageGetItem(CURRENT_QOUTE_KEY);
+  if (currentQuoteFromStorage) {
+    displayQuote(currentQuoteFromStorage);
+    const quote = findQuoteById(quotes, currentQuoteFromStorage.id);
+    quote.isFavorite = currentQuoteFromStorage.isFavorite;
+    // Show current quote
+    currentQuote = quote;
+  }
+
+  const favoriteQuotesFromStorage = localStorageGetItem(FAVORITE_QOUTES_KEY);
+  if (favoriteQuotesFromStorage) {
+    favoriteQuotesFromStorage.forEach((quote) => {
+      favoriteQuotes.push(quote);
+      showFavoriteCard(quote, setCurrentQuote, favoritesContainer);
+    });
+  }
+}
+
+window.addEventListener('load', init);
 
 export { quoteFavoriteBtn };

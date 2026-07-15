@@ -1,8 +1,12 @@
 import { generateRandomInt } from '../utils/math.js';
 import { handleFavorite } from './favorites.js';
 
-function handleQuote(quotes, setCurrentQuote) {
+function handleQuote(quotes, favoriteQuotes, setCurrentQuote) {
   const randomQuote = choseRandomQuote(quotes);
+  // Check if id of randomQuote is amon ids of the favorite quotes
+  if (favoriteQuotes.find((quote) => quote.id === randomQuote.id)) {
+    randomQuote.isFavorite = true;
+  }
   setCurrentQuote(randomQuote);
   displayQuote(randomQuote);
 }
@@ -26,4 +30,8 @@ function choseRandomQuote(quotes) {
   return quotes[randomIndex];
 }
 
-export { handleQuote };
+function findQuoteById(quotes, id) {
+  return quotes.find((quote) => quote.id === id);
+}
+
+export { handleQuote, displayQuote, findQuoteById };
