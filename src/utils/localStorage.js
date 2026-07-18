@@ -11,7 +11,7 @@ function localStorageSetItem(key, value) {
     // Set item in localStorage
     localStorage.setItem(key, jsonValue);
   } catch (error) {
-    console.error('Error setting item in localStorage', error);
+    console.error('Error setting item in localStorage:', error);
   }
 }
 
@@ -24,7 +24,7 @@ function localStorageGetItem(key) {
   }
 }
 
-// Function to remove on item from localStorage
+// Function to remove one item from localStorage
 function localStorageRemoveItem(key) {
   localStorage.removeItem(key);
 }
