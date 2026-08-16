@@ -1,3 +1,3 @@
-import RandomQuotesApp from './src/classes/RandomQuote.js';
+import RandomQuotesApp from './src/classes/RandomQuotesApp.js';
 
 new RandomQuotesApp();
