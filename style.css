@@ -35,8 +35,8 @@ body {
   border: none;
   cursor: pointer;
   border-radius: 10px;
+  margin: 10px;
 }
-/* Primary button style */
 .btn-primary {
   background-color: #007bff;
 }
@@ -44,7 +44,6 @@ body {
   background-color: #0056b3;
 }
 
-/* Delete button style */
 .btn-danger {
   background-color: transparent;
   color: red;
@@ -75,9 +74,7 @@ body {
   flex: 1;
   padding: 0px 3px;
 }
-/* .favorite-card button {
-  margin-bottom: 10px;
-} */
+
 .favorite-card-author {
   font-style: italic;
 }

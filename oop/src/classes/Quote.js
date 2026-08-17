@@ -6,10 +6,11 @@ class Quote {
   }
 
   formatText() {
-    return `${this.text}`;
+    return `"${this.text}"`;
   }
+
   formatAuthor() {
-    return `© ${this.author}`;
+    return `— ${this.author}`;
   }
 }
 

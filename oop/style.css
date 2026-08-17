@@ -27,8 +27,8 @@ body {
   margin-block-start: 0.5em;
   font-weight: bold;
 }
-/* Base button styles */
 .btn {
+  margin: 10px;
   padding: 10px 20px;
   font-size: 16px;
   color: white;
@@ -36,12 +36,18 @@ body {
   cursor: pointer;
   border-radius: 10px;
 }
-/* Primary button style */
 .btn-primary {
   background-color: #007bff;
 }
 .btn-primary:hover {
   background-color: #0056b3;
+}
+.btn-secondary {
+  background-color: #8b5cf6;
+}
+
+.btn-secondary:hover {
+  background-color: #7c3aed;
 }
 
 /* Delete button style */
